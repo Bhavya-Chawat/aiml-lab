@@ -1,0 +1,46 @@
+1. Tic Tac Toe 
+
+board        → 3x3 of ' '
+print_board  → join with " | "
+winner       → rows + columns (zip) + 2 diagonals → 3 same & not empty
+is_draw      → no ' ' left?
+dfs          → base case (+1 / -1 / 0)
+               → try every empty cell: place, recurse, undo
+               → X keeps max, O keeps min → return (score, move)
+Loop         → print → check → AI (dfs) or You (input) → switch
+
+
+2. A* 8 Puzzle
+
+Input      → start, goal (3 rows each)
+h          → count misplaced tiles
+get_moves  → find 0 → 4 directions → inside board? → copy + swap
+solve      → OPEN holds (f, count, path)
+             loop: get smallest f → goal? return
+                   → each new move: not in closed → add → put(g + h)
+Print      → boards in path + len(path) - 1
+
+3. Alpha-Beta Pruning
+
+minimax(node, depth, alpha, beta, maximizing)
+  ├─ depth == 0 → return the leaf value
+  ├─ best = -INF (MAX) or +INF (MIN)
+  ├─ for each of the 2 children (node*2, node*2+1):
+  │     eva = minimax(child, depth-1, ..., not maximizing)
+  │     MAX → best = max, alpha = max
+  │     MIN → best = min, beta = min
+  │     beta <= alpha → break   ← PRUNE
+  └─ return best
+Main → read array → depth = log2(len) → call minimax(0, depth, -INF, INF, True)
+
+
+4. Hill Climbing 
+
+f(x)        → the function to maximise
+Input       → starting x
+Loop (max_iter times):
+   neighbors = [x + step, x - step]
+   best = neighbor with highest f
+   if f(best) > f(x): move to it
+   else: stop (peak reached)
+Output      → x and f(x)
