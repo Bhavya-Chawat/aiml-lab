@@ -44,3 +44,38 @@ Loop (max_iter times):
    if f(best) > f(x): move to it
    else: stop (peak reached)
 Output      → x and f(x)
+
+5. KNN
+
+Load iris → split 70% train / 30% test
+knn(x_test, k): distance to every training flower → sort → first K labels → most common
+Main: read K → predict every test flower → count correct → accuracy
+Reports: confusion matrix + classification report
+
+6. Naive Bayes
+
+Training : for each class → prior, mean, variance of each feature
+gaussian : bell-curve probability of a value
+predict  : for each class → score = log(prior) + Σ log(gaussian of each feature)
+           → class with highest score
+Testing  : predict all → accuracy → confusion matrix → report
+
+7. K Means
+
+Load data → choose K → pick K random flowers as centroids
+Repeat (max 100):
+   Assign: each flower → nearest centroid
+   Update: each centroid → mean of its flowers
+   Converged (centroids unchanged)? stop
+Plot clusters + centroids
+
+8. Logistic Regression
+
+sigmoid(z) = 1 / (1 + e^-z)
+Init w, b small random; alpha; num_iterations
+Repeat:
+   z = X·w + b  →  a = sigmoid(z)
+   cost (log loss)
+   dw = Xᵀ(a - y)/m,  db = sum(a - y)/m
+   w -= alpha·dw,  b -= alpha·db
+Predict: sigmoid(X·w + b) > 0.5 → class 1
