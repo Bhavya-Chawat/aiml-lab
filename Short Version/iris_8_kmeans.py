@@ -1,18 +1,26 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_iris
-X, y = load_iris(return_X_y=True)
-k = 3
-np.random.seed(0)
-c = X[np.random.choice(len(X), k, replace=False)]
-for _ in range(100):
-    labels = np.linalg.norm(X[:, None] - c, axis=2).argmin(axis=1)
-    new_c = np.array([X[labels == i].mean(0) for i in range(k)])
-    if np.allclose(new_c, c):
-        break
-    c = new_c
-print("Final centroids:\n", c)
 
-plt.scatter(X[:, 0], X[:, 1], c=labels)
-plt.scatter(c[:, 0], c[:, 1], c='black', marker='x')
+X = load_iris().data
+
+def kmeans(X, k):
+    centroids = X[np.random.choice(X.shape[0], k, replace=False)]
+    for _ in range(100):
+        distances = np.linalg.norm(X[:, None] - centroids, axis=2)
+        labels = np.argmin(distances, axis=1)
+        centroids = np.array([X[labels == i].mean(0) for i in range(k)])
+    return centroids, labels
+
+k = 3
+centroids, labels = kmeans(X, k)
+
+colors = ['r', 'g', 'b']
+for i in range(k):
+    plt.scatter(X[labels == i, 0], X[labels == i, 1], c=colors[i], label=f'Cluster {i+1}')
+plt.scatter(centroids[:, 0], centroids[:, 1], marker='x', c='black', label='Centroids')
+plt.xlabel('Sepal Length')
+plt.ylabel('Sepal Width')
+plt.legend()
+plt.title('K-Means Clustering on Iris Dataset')
 plt.show()
