@@ -32,4 +32,4 @@ for i in range(num_iterations):
 y_pred = (sigmoid(np.dot(X_test, w) + b) > 0.5) * 1
 print("Predicted:", y_pred)
 print("Actual:   ", y_test)
-print("Accuracy:", np.mean(y_pred == y_test) * 100, "%")
+print("Accuracy:", np.mean(y_pred == y_test) * 100, "%") 

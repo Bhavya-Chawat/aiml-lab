@@ -24,6 +24,8 @@ for _ in range(5000):
 z = X_test @ w + b
 y_pred = (sigmoid(z) > 0.5).astype(int)   # >0.5 → class 1
 
+print("Predictions:", iris.target_names[y_pred])
+print("Actual:     ", iris.target_names[y_test])
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("\nClassification Report:\n",
